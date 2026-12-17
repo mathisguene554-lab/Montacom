@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montacom · Vidéos et sites internet pour les commerces de Pau</title>
+<meta name="description" content="Montacom tourne et monte les vidéos de votre commerce et crée votre site internet, à Pau et autour. Web design sur mesure, développement, référencement local, et une vidéo chaque semaine.">
+<meta name="theme-color" content="#1B3437">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000'%3E%3Crect width='2000' height='2000' rx='420' fill='%23203D41'/%3E%3Cpath fill='%23ABD798' fill-rule='evenodd' d='M459 1472V965a507 507 0 1 1 507 507ZM646 1285h320a320 320 0 1 0-320-320ZM809 788h336v335l-93 93-93-93V973H809l-93-93Z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Montacom · Vidéos et sites internet pour les commerces de Pau">
+<meta property="og:description" content="Une vidéo le mardi. Une le vendredi. Toutes les semaines, sans que vous y pensiez.">
+<!-- DEPLOY STEP : remplacer par l’adresse en ligne (URL absolues) -->
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@500&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Montacom","description":"Vidéos pour les réseaux et création de sites internet pour les commerces, à Pau et autour : tournage, montage, web design, développement web, référencement local.","areaServed":"Pau","address":{"@type":"PostalAddress","addressLocality":"Pau","postalCode":"64000","addressCountry":"FR"},"telephone":"+33662731266"}
+</script>
+<style>
+:root{
+  --canvas:#1B3437; --panel:#203D41; --panel-2:#284B50;
+  --accent:#ABD798; --accent-hover:#C3E5B4; --accent-muted:rgba(171,215,152,.16);
+  --text-secondary:#A8BFBA; --text-primary:#EEF4EC;
+  --on-accent:#15302F; --line:rgba(168,191,186,.22); --line-strong:rgba(168,191,186,.5);
+  --f-display:"Unbounded",system-ui,sans-serif; --f-body:"Instrument Sans",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  --gut:clamp(1rem,4vw,3.5rem); --navh:4.5rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--text-primary);font:400 1.0625rem/1.6 var(--f-body)}
+/* one environment: a still glow behind everything */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 70% 55% at 78% 30%,rgba(171,215,152,.07),transparent 70%),radial-gradient(ellipse 60% 60% at 10% 90%,rgba(32,61,65,.9),transparent 70%),var(--canvas)}
+img,svg{display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:50;background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;border-radius:.6rem;font-weight:600;transition:top .2s var(--ease)}
+.skip:focus{top:1rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:.4rem}
+.mono{font:500 .75rem/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3rem;padding:.8rem 1.4rem;border-radius:999px;font:600 1rem/1 var(--f-body);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.btn-main{background:var(--accent);color:var(--on-accent)}
+.btn-main:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--text-primary)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn svg{width:1.05em;height:1.05em}
+@media (pointer:coarse){.btn{min-height:44px}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--gut);background:linear-gradient(rgba(27,52,55,.92),rgba(27,52,55,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:600 1.05rem/1 var(--f-display);letter-spacing:.01em}
+.brand svg{width:2.1rem;height:2.1rem}
+.nav ul{display:flex;gap:1.8rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--text-secondary);font-weight:600;font-size:.95rem;transition:color .2s var(--ease)}
+.nav ul a:hover{color:var(--text-primary)}
+.nav .btn{min-height:2.6rem;padding:.6rem 1.1rem;font-size:.95rem}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:400vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.copy{position:absolute;left:var(--gut);top:var(--navh);bottom:0;width:min(47vw,40rem);display:grid;align-items:center;z-index:3}
+.band{grid-area:1/1;align-self:center;padding-bottom:4vh}
+.band .mono{display:inline-block;margin-bottom:1.6rem;padding:.45rem .75rem;border:1px solid var(--line);border-radius:.6rem;background:rgba(32,61,65,.6)}
+.band h1,.band .h{font-family:var(--f-display);font-weight:600;letter-spacing:-.01em;line-height:1.12;font-size:clamp(1.9rem,3.7vw,3.6rem);max-width:13ch}
+.band .h + .h{margin-top:.15em}
+.band .h.soft{color:var(--accent)}
+.band .sub{margin-top:1.4rem;font-size:clamp(1.05rem,1.35vw,1.25rem);color:var(--text-secondary);max-width:34ch}
+.band .row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.static-only{display:none}
+
+/* split words */
+.w{display:inline-block;white-space:pre}
+/* band 1: words drift down into their slot */
+.js .b1 .w{--kc:clamp(0,(var(--k,1) - var(--th,0))*2.8,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*-0.5em))}
+.js .b1 .sub,.js .b1 .mono{opacity:clamp(0,(var(--k,1) - .45)*2.5,1)}
+/* band 2: two tracks snap in from the side, one after the other */
+.js .b2 .w{--kc:clamp(0,(var(--k,1) - var(--th,0))*3,1);opacity:var(--kc);transform:translateX(calc((1 - var(--kc))*1.2em))}
+.js .b2 .sub{opacity:clamp(0,(var(--k,1) - .7)*4,1)}
+/* band 3: word rise, then subline, then buttons */
+.js .b3 .w{--kc:clamp(0,(var(--k,1) - var(--th,0))*2.6,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*.6em))}
+.js .b3 .sub{opacity:clamp(0,(var(--k,1) - .62)*4,1);transform:translateY(calc((1 - clamp(0,(var(--k,1) - .62)*4,1))*.6rem))}
+.js .b3 .row{opacity:clamp(0,(var(--k,1) - .78)*5,1)}
+.band.off{visibility:hidden}
+
+/* calendar lane */
+.lane{position:absolute;right:var(--gut);top:calc(var(--navh) + 4vh);bottom:3vh;width:min(42vw,36rem);--gap:clamp(.35rem,.7vw,.6rem);--lab:5.4rem;--cell:calc((min(42vw,36rem) - var(--lab) - 6*var(--gap)) / 7);z-index:1}
+.cal-head{display:grid;grid-template-columns:var(--lab) repeat(7,var(--cell));gap:var(--gap);padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.cal-head span{text-align:center}
+.cal-head .mono:first-child{text-align:left}
+.cal-head .pubday{color:var(--accent)}
+.view{position:absolute;inset:3rem 0 0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 12%,#000 82%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 12%,#000 82%,transparent 100%)}
+.wall{position:absolute;left:0;right:0;top:0;will-change:transform}
+.wk{display:grid;grid-template-columns:var(--lab) repeat(7,var(--cell));gap:var(--gap);margin-bottom:var(--gap);align-items:center}
+.wk .mono{font-size:.68rem}
+.d{height:var(--cell);border-radius:42% 42% 42% 8%;border:1px solid var(--line);display:grid;place-items:center;font:500 clamp(.62rem,.85vw,.8rem)/1 var(--f-mono);color:rgba(168,191,186,.55);transition:background-color .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease),transform .45s var(--ease-out)}
+.d.pub{border-color:rgba(171,215,152,.45);color:var(--text-secondary)}
+.d.pub.lit{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:scale(1.04)}
+.nowline{position:absolute;left:0;right:0;top:48%;height:0;border-top:1.5px dashed rgba(171,215,152,.75);z-index:2}
+.nowline span{position:absolute;left:0;top:-.55rem;background:var(--canvas);padding:.1rem .4rem .1rem 0;color:var(--accent);font-size:.62rem}
+.readout{position:absolute;left:0;bottom:1.2rem;z-index:3;padding:.5rem .8rem;background:rgba(32,61,65,.85);border:1px solid var(--line);border-radius:.6rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text-primary)}
+.readout b{color:var(--accent);font-weight:500}
+
+/* the phone that settles */
+.phone{position:absolute;left:50%;top:50%;width:min(15.5rem,30vh);aspect-ratio:9/19;margin:calc(min(15.5rem,30vh)*-19/18) 0 0 calc(min(15.5rem,30vh)*-.5);border-radius:2.2rem;padding:.55rem;background:#132a2d;border:1.5px solid rgba(171,215,152,.35);box-shadow:0 30px 80px rgba(8,20,22,.55);z-index:4;opacity:0}
+.screen{position:relative;height:100%;border-radius:1.75rem;overflow:hidden;background:radial-gradient(ellipse 90% 60% at 50% 62%,rgba(171,215,152,.26),transparent 70%),var(--panel)}
+.screen .mark{position:absolute;left:50%;top:58%;width:46%;transform:translate(-50%,-50%)}
+.notif{position:absolute;left:.55rem;right:.55rem;top:1.5rem;padding:.65rem .75rem;border-radius:1rem;background:rgba(238,244,236,.94);color:#15302F}
+.notif .mono{color:#3F5E5B;font-size:.6rem;display:block;margin-bottom:.2rem}
+.notif p{font-size:.82rem;line-height:1.3;font-weight:600}
+.screen .bar{position:absolute;left:30%;right:30%;bottom:.6rem;height:4px;border-radius:4px;background:rgba(238,244,236,.4)}
+
+/* static hero: five gates, identical strings in the JS */
+@media (max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse), (orientation: landscape) and (pointer: coarse) and (max-height: 560px), (prefers-reduced-motion: reduce){
+  .hero{height:auto}
+  .stage{position:relative;height:auto;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:2rem;padding:calc(var(--navh) + 3rem) var(--gut) 3rem}
+  .copy{position:static;width:auto;display:block}
+  .b1,.b2{display:none}
+  .band{padding:0}
+  .b3 .w,.b3 .sub,.b3 .row{opacity:1!important;transform:none!important}
+  .static-only{display:inline-block}
+  .lane{position:relative;inset:auto;width:100%;height:min(80svh,40rem);--cell:calc((100% - var(--lab) - 6*var(--gap)) / 7)}
+  .cal-head{grid-template-columns:var(--lab) repeat(7,minmax(0,1fr))}
+  .wk{grid-template-columns:var(--lab) repeat(7,minmax(0,1fr))}
+  .d{height:auto;aspect-ratio:1}
+  .wall{transform:none!important;opacity:.35!important}
+  .d.pub{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .nowline,.readout{display:none}
+  .phone{opacity:1!important;transform:none!important}
+}
+@media (max-width: 720px){
+  .stage{grid-template-columns:1fr;padding-top:calc(var(--navh) + 2rem)}
+  .lane{height:auto;aspect-ratio:auto;padding-top:0}
+  .lane .cal-head,.lane .view{display:none}
+  .phone{position:relative;left:auto;top:auto;margin:0 auto;width:min(14rem,62vw)}
+  .band h1,.band .h{font-size:clamp(1.8rem,8.4vw,2.6rem)}
+}
+@media (max-height:560px) and (min-width:721px){.readout{display:none}}
+
+/* ---------- SECTIONS ---------- */
+main section{position:relative;padding:clamp(5rem,11vw,9rem) var(--gut)}
+main .hero{padding:0}
+.wrap{max-width:74rem;margin:0 auto}
+.kick{display:block;margin-bottom:1.2rem;color:var(--accent)}
+h2{font-size:clamp(1.7rem,3.2vw,2.9rem);max-width:20ch}
+.lede{margin-top:1.3rem;color:var(--text-secondary);font-size:1.15rem;max-width:52ch}
+
+/* signature: the logo's corner, used as a viewfinder around headings */
+.vf{position:relative;display:inline-block;padding:1.6rem 2rem 1.6rem 1.8rem}
+.vf .cn{position:absolute;width:1.15rem;height:1.15rem;color:var(--accent)}
+.vf .tr{top:0;right:0}
+.vf .tl{top:0;left:0;transform:scaleX(-1)}
+.vf .br{bottom:0;right:0;transform:scaleY(-1)}
+.vf .bl{bottom:0;left:0;transform:scale(-1,-1)}
+@media (max-width:720px){.vf{padding:1.2rem 1.3rem}}
+
+/* yoyo */
+.yoyo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.strips{display:grid;gap:2.2rem}
+.strip header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.8rem}
+.strip header b{font:600 1rem/1 var(--f-display)}
+.weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;padding:.6rem;border:1px solid var(--line);border-radius:.7rem}
+.week i{aspect-ratio:1;border-radius:42% 42% 42% 8%;border:1px solid var(--line)}
+.week i.on{background:var(--accent);border-color:var(--accent)}
+.strip.alone .week i.on{background:var(--text-secondary);border-color:var(--text-secondary)}
+@media (max-width:860px){.yoyo .wrap{grid-template-columns:1fr}}
+
+/* method: an edit timeline, each step a clip on its own track */
+.method{background:linear-gradient(transparent,rgba(32,61,65,.55) 18%,rgba(32,61,65,.55) 82%,transparent)}
+.tracks{margin-top:clamp(2.5rem,5vw,4rem);display:grid;gap:1rem;position:relative}
+.ruler{display:flex;justify-content:space-between;padding:0 0 .6rem 5.5rem;border-bottom:1px solid var(--line)}
+.track{display:grid;grid-template-columns:5.5rem 1fr;align-items:stretch}
+.track > .mono{align-self:center}
+.lanebar{position:relative;border-left:1px solid var(--line)}
+.clip{margin-left:calc(var(--o) * 1%);width:min(100%,30rem);max-width:calc(100% - var(--o) * 1%);padding:1.2rem 1.4rem;border-radius:.9rem;background:var(--panel-2);border:1px solid rgba(171,215,152,.28);border-left:4px solid var(--accent)}
+.clip h3{font-size:1.15rem;margin-bottom:.45rem}
+.clip p{color:var(--text-secondary)}
+@media (max-width:860px){.ruler{display:none}.track{grid-template-columns:1fr;gap:.5rem}.lanebar{border-left:0}.clip{margin-left:0;max-width:none;width:100%}}
+
+/* rhythm picker (the interactive moment) */
+.picker{margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.days{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.6rem}
+.day{width:3.1rem;height:3.1rem;border-radius:42% 42% 42% 8%;border:1.5px solid var(--line-strong);background:transparent;color:var(--text-primary);font:600 1rem/1 var(--f-body);cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.day:hover{border-color:var(--accent)}
+.day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.presets{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{min-height:2.6rem;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--text-primary);font:600 .9rem/1 var(--f-body);cursor:pointer;transition:border-color .25s var(--ease),color .25s var(--ease),background-color .25s var(--ease)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-muted);border-color:var(--accent);color:var(--accent)}
+@media (pointer:coarse){.chip{min-height:44px}.day{width:44px;height:44px}}
+.total{margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.total .big{font:600 clamp(2.4rem,5vw,3.6rem)/1 var(--f-display);color:var(--accent)}
+.total p{margin-top:.6rem;color:var(--text-secondary)}
+.total .btn{margin-top:1.4rem}
+.month{padding:1.4rem;border-radius:1.2rem;background:var(--panel);border:1px solid var(--line)}
+.month header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem}
+.month header b{font:600 1.1rem/1 var(--f-display);text-transform:capitalize}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
+.mgrid .mono{text-align:center;font-size:.66rem;padding-bottom:.3rem}
+.mgrid i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:42% 42% 42% 8%;border:1px solid var(--line);font:500 .78rem/1 var(--f-mono);color:var(--text-secondary);transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.mgrid i.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mgrid i.pad{border:0}
+@media (max-width:860px){.picker{grid-template-columns:1fr}}
+
+/* clients: phone-shaped slots for the real edits */
+.reels{margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,2vw,1.6rem)}
+.reel figure{margin:0}
+.slot{position:relative;aspect-ratio:9/16;border-radius:1.4rem;border:1.5px dashed rgba(171,215,152,.4);background:radial-gradient(ellipse 80% 50% at 50% 55%,rgba(171,215,152,.1),transparent 70%),var(--panel);display:grid;place-items:center;text-align:center;overflow:hidden}
+.slot .play{width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(171,215,152,.55);color:var(--accent)}
+.slot .play svg{width:1rem;height:1rem;margin-left:.15rem}
+.slot .mono{position:absolute;bottom:1rem;left:0;right:0}
+.reel figcaption{margin-top:1rem}
+.reel figcaption b{display:block;font:600 1.05rem/1.2 var(--f-display)}
+.reel figcaption span{display:block;margin-top:.35rem}
+@media (max-width:860px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.qs{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;padding:1.4rem 0;font:600 1.12rem/1.35 var(--f-body);transition:color .2s var(--ease)}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--accent)}
+summary .pm{flex:none;font:500 1.1rem/1 var(--f-mono);color:var(--accent);transition:transform .3s var(--ease)}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{padding:0 0 1.5rem;color:var(--text-secondary);max-width:58ch}
+@media (max-width:860px){.faq .wrap{grid-template-columns:1fr}}
+
+/* final call */
+.call{text-align:center}
+.call .vf{display:block;max-width:48rem;margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) clamp(1.4rem,5vw,4rem)}
+.call .vf .cn{width:1.6rem;height:1.6rem}
+.call h2{margin:0 auto;max-width:18ch}
+.call .lede{margin:1.3rem auto 0}
+.call .btn{margin-top:2.2rem;font-size:1.1rem;min-height:3.4rem;padding:1rem 1.8rem}
+.call .num{display:block;margin-top:1.1rem}
+
+/* offer: two doors */
+.duo{margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+.card{position:relative;display:flex;flex-direction:column;gap:.9rem;padding:clamp(1.6rem,3vw,2.6rem);border-radius:1.4rem;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:border-color .3s var(--ease),transform .3s var(--ease),background-color .3s var(--ease)}
+.card:hover{border-color:rgba(171,215,152,.6);transform:translateY(-3px);background:var(--panel-2)}
+.card .ico{width:3.4rem;height:3.4rem;color:var(--accent)}
+.card .ico svg{width:100%;height:100%}
+.card h3{font-size:clamp(1.3rem,2vw,1.7rem);max-width:18ch}
+.card p{color:var(--text-secondary);max-width:40ch}
+.card .go{margin-top:auto;padding-top:.6rem;font-weight:600;color:var(--accent)}
+.card .go::after{content:"\2192";display:inline-block;margin-left:.4em;transition:transform .3s var(--ease)}
+.card:hover .go::after{transform:translateX(4px)}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+
+/* web: skills + browser-framed work */
+.web-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,5vw,5rem);align-items:end}
+.web-top .lede{margin:0 0 1.6rem}
+.skills{list-style:none;margin:clamp(2.5rem,5vw,4rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.skills li{padding:1.6rem 1.4rem 0 0}
+.skills li + li{padding-left:1.4rem;border-left:1px solid var(--line)}
+.skills .mono{color:var(--accent)}
+.skills h3{font-size:1.1rem;margin:.7rem 0 .5rem}
+.skills p{color:var(--text-secondary);font-size:1rem}
+.works{margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+.work{margin:0}
+.browser{border-radius:.9rem;overflow:hidden;border:1px solid var(--line-strong);background:#132a2d;box-shadow:0 24px 60px rgba(8,20,22,.45);transition:transform .35s var(--ease),border-color .35s var(--ease)}
+.work:hover .browser{transform:translateY(-4px);border-color:rgba(171,215,152,.6)}
+.bbar{display:flex;align-items:center;gap:.35rem;padding:.55rem .8rem;border-bottom:1px solid var(--line)}
+.bbar i{width:.55rem;height:.55rem;border-radius:50%;background:rgba(168,191,186,.35)}
+.bbar .mono{margin-left:.6rem;font-size:.62rem}
+.browser img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.work figcaption{margin-top:1rem}
+.work figcaption b{display:block;font:600 1.05rem/1.2 var(--f-display)}
+.work figcaption span{display:block;margin-top:.35rem}
+.combo{margin-top:clamp(2.5rem,5vw,3.5rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem;padding:1.6rem clamp(1.4rem,3vw,2.2rem);border-radius:1.2rem;border:1px solid rgba(171,215,152,.35);background:var(--accent-muted)}
+.combo p{font-size:1.1rem;max-width:46ch}
+.combo b{font-family:var(--f-display);font-weight:600}
+@media (max-width:960px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.skills li:nth-child(3){padding-left:0;border-left:0}.skills li{padding-bottom:1.4rem}}
+@media (max-width:860px){.web-top{grid-template-columns:1fr}.web-top .lede{margin:0}.works{grid-template-columns:1fr}}
+@media (max-width:560px){.skills{grid-template-columns:1fr}.skills li,.skills li + li{padding:1.4rem 0;border-left:0;border-bottom:1px solid var(--line)}}
+
+footer{padding:3rem var(--gut) 2.5rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem}
+footer p{color:var(--text-secondary);font-size:.95rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--accent)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="440 440 1052 1052"><path fill="currentColor" fill-rule="evenodd" d="M459 1472V965a507 507 0 1 1 507 507ZM646 1285h320a320 320 0 1 0-320-320ZM809 788h336v335l-93 93-93-93V973H809l-93-93Z"/></symbol>
+  <symbol id="corner" viewBox="716 788 429 428"><path fill="currentColor" d="M809 788h336v335l-93 93-93-93V973H809l-93-93Z"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="play" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1.5v13L14 8z"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="#top"><svg aria-hidden="true" style="color:var(--accent)"><use href="#logo"/></svg>Montacom</a>
+  <ul>
+    <li><a href="#offre">Vidéo</a></li>
+    <li><a href="#sites">Sites internet</a></li>
+    <li><a href="#rythme">Votre rythme</a></li>
+    <li><a href="#questions">Questions</a></li>
+  </ul>
+  <a class="btn btn-main" href="tel:+33662731266"><svg aria-hidden="true"><use href="#tel"/></svg>Appeler</a>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="top" aria-label="Montacom, vidéos pour les commerces">
+  <div class="stage">
+    <div class="copy">
+      <div class="band b1" data-a="0" data-b="0.30" data-ramp="0.06">
+        <span class="mono">Montacom · vidéos et sites pour les commerces de&nbsp;Pau</span>
+        <h1 data-split>Une vidéo le mardi. Une le vendredi.</h1>
+        <p class="sub">Toutes les semaines, sans que vous y pensiez.</p>
+      </div>
+      <div class="band b2" data-a="0.34" data-b="0.62" data-ramp="0.07" aria-hidden="true">
+        <p class="h" data-split>Vous tenez votre commerce.</p>
+        <p class="h soft" data-split>On tient votre calendrier.</p>
+        <p class="sub">On tourne chez vous, on monte, et ça sort au jour&nbsp;prévu.</p>
+      </div>
+      <div class="band b3" data-a="0.68" data-b="1" data-ramp="0.09">
+        <span class="mono static-only">Montacom · vidéos et sites pour les commerces de&nbsp;Pau</span>
+        <p class="h" data-split>Le rendez-vous ne saute jamais.</p>
+        <p class="sub">Tournage à Pau et autour, montage, et chaque vidéo prête deux jours avant sa sortie.</p>
+        <div class="row">
+          <a class="btn btn-main" href="tel:+33662731266"><svg aria-hidden="true"><use href="#tel"/></svg>Appeler Montacom</a>
+          <a class="btn btn-ghost" href="#sites">Voir nos sites</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lane" aria-hidden="true">
+      <div class="cal-head mono"><span></span><span>L</span><span class="pubday">M</span><span>M</span><span>J</span><span class="pubday">V</span><span>S</span><span>D</span></div>
+      <div class="view">
+        <div class="wall"></div>
+        <div class="nowline"><span class="mono">Aujourd’hui</span></div>
+      </div>
+      <div class="readout mono">Vidéos sorties · <b>00</b></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="notif"><span class="mono">Mardi · 09:00</span><p>Votre vidéo de la semaine est en ligne.</p></div>
+          <svg class="mark" style="color:var(--accent)"><use href="#logo"/></svg>
+          <div class="bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="offre" aria-labelledby="offre-t">
+  <div class="wrap">
+    <span class="kick mono">Ce qu’on fait</span>
+    <h2 id="offre-t">Vos vidéos. Votre site. Un seul interlocuteur.</h2>
+    <div class="duo">
+      <a class="card" href="#methode">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40V22a16 16 0 1 1 16 18Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 17v12l10-6z" fill="currentColor"/></svg></span>
+        <span class="mono">01 · Vidéo</span>
+        <h3>Des vidéos qui sortent au jour prévu.</h3>
+        <p>On tourne chez vous, on monte, et vos réseaux ont leur rendez-vous chaque semaine.</p>
+        <span class="go">Voir la méthode</span>
+      </a>
+      <a class="card" href="#sites">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 17h38" stroke="currentColor" stroke-width="3"/><path d="M14 25l-4 4 4 4M34 25l4 4-4 4M26 23l-4 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="mono">02 · Sites internet</span>
+        <h3>Un site qui fait sonner votre téléphone.</h3>
+        <p>Web design sur mesure, développement, référencement local. Rapide sur téléphone, et il est à vous.</p>
+        <span class="go">Voir nos sites</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="yoyo" aria-labelledby="yoyo-t">
+  <div class="wrap">
+    <div>
+      <span class="kick mono">Le yoyo</span>
+      <h2 id="yoyo-t">Trois vidéos en une semaine. Puis plus rien pendant un mois.</h2>
+      <p class="lede">Ce n’est pas un manque de volonté. Entre le service, les clients et la caisse, filmer passe toujours après. Et un compte qui se tait, ses abonnés finissent par l’oublier.</p>
+    </div>
+    <div class="strips" aria-hidden="true">
+      <div class="strip alone">
+        <header><b>Seul</b><span class="mono">3 · 0 · 0 · 0</span></header>
+        <div class="weeks" data-pattern="0110100|0000000|0000000|0000000"></div>
+      </div>
+      <div class="strip">
+        <header><b>Avec Montacom</b><span class="mono" style="color:var(--accent)">2 · 2 · 2 · 2</span></header>
+        <div class="weeks" data-pattern="0100100|0100100|0100100|0100100"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="method" id="methode" aria-labelledby="methode-t">
+  <div class="wrap">
+    <div class="vf">
+      <svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
+      <span class="kick mono">Comment ça marche</span>
+      <h2 id="methode-t">Vous dites oui une fois. Après, ça tourne.</h2>
+    </div>
+    <div class="tracks">
+      <div class="ruler mono" aria-hidden="true"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+      <div class="track"><span class="mono">Piste 1</span><div class="lanebar"><div class="clip" style="--o:0"><h3>On s’appelle.</h3><p>Votre commerce, vos clients, le rythme qui vous va. On raccroche avec une liste d’idées.</p></div></div></div>
+      <div class="track"><span class="mono">Piste 2</span><div class="lanebar"><div class="clip" style="--o:14"><h3>On vient tourner.</h3><p>Chez vous, à Pau et autour, quand c’est calme. Pas besoin d’être face caméra.</p></div></div></div>
+      <div class="track"><span class="mono">Piste 3</span><div class="lanebar"><div class="clip" style="--o:28"><h3>On monte, vous validez.</h3><p>Chaque vidéo est prête deux jours avant sa sortie. Vous dites oui, ou ce qu’il faut changer.</p></div></div></div>
+      <div class="track"><span class="mono">Piste 4</span><div class="lanebar"><div class="clip" style="--o:42"><h3>Ça sort au jour prévu.</h3><p>On garde toujours une semaine d’avance. Pas de case vide dans le calendrier.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rhythm" id="rythme" aria-labelledby="rythme-t">
+  <div class="wrap">
+    <span class="kick mono">Votre rythme</span>
+    <h2 id="rythme-t">Choisissez vos jours. Regardez le mois se remplir.</h2>
+    <div class="picker">
+      <div>
+        <span class="mono" id="days-l">Vos jours de sortie</span>
+        <div class="days" role="group" aria-labelledby="days-l"></div>
+        <span class="mono" id="pre-l">Ou un rythme tout prêt</span>
+        <div class="presets" role="group" aria-labelledby="pre-l" style="margin-top:.9rem">
+          <button class="chip" type="button" data-preset="tf" aria-pressed="true">Mardi et vendredi</button>
+          <button class="chip" type="button" data-preset="alt" aria-pressed="false">Un jour sur deux</button>
+        </div>
+        <div class="total" aria-live="polite">
+          <span class="big" id="count">0</span>
+          <p id="count-t">vidéos ce mois-là.</p>
+          <p>Le prix dépend du rythme. On vous le donne au téléphone, sur&nbsp;devis.</p>
+          <a class="btn btn-main" href="tel:+33662731266"><svg aria-hidden="true"><use href="#tel"/></svg>En parler au téléphone</a>
+        </div>
+      </div>
+      <div class="month" aria-hidden="true">
+        <header><b id="month-name"></b><span class="mono">Calendrier de sortie</span></header>
+        <div class="mgrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="web" id="sites" aria-labelledby="sites-t">
+  <div class="wrap">
+    <div class="web-top">
+      <div class="vf">
+        <svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
+        <span class="kick mono">Sites internet</span>
+        <h2 id="sites-t">Le site qui fait sonner votre téléphone.</h2>
+      </div>
+      <p class="lede">Un site pensé d’abord pour le téléphone, rapide, avec un seul but&#8239;: que vos clients appellent, réservent ou passent la porte.</p>
+    </div>
+    <ul class="skills">
+      <li><span class="mono">Web design</span><h3>Fait pour vous, pas un modèle.</h3><p>Vos couleurs, vos photos, votre façon de parler. Rien d’acheté tout fait.</p></li>
+      <li><span class="mono">Développement web</span><h3>Léger et rapide.</h3><p>Du code propre, sans surcharge. La page s’affiche vite, même en 4G au fond du magasin.</p></li>
+      <li><span class="mono">Référencement local</span><h3>Trouvé à Pau.</h3><p>Google comprend où vous êtes, ce que vous faites et quand vous ouvrez.</p></li>
+      <li><span class="mono">En ligne</span><h3>À vous dès le premier jour.</h3><p>Nom de domaine, hébergement, mise en ligne. Et une modification, c’est un simple message.</p></li>
+    </ul>
+    <!-- À CONFIRMER : accord de Pau’zcut, Taxilis et Casa Pizza pour figurer ici -->
+    <div class="works">
+      <figure class="work"><div class="browser"><div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Pau’zcut</span></div><img src="assets/site-pauzcut.jpg" width="1200" height="750" loading="lazy" alt="Page d’accueil du site de Pau’zcut, barbier à Pau : une photo du salon et le titre « Votre style, notre signature »."></div><figcaption><b>Pau’zcut</b><span class="mono">Barbier · Pau</span></figcaption></figure>
+      <figure class="work"><div class="browser"><div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Taxilis</span></div><img src="assets/site-taxilis.jpg" width="1200" height="750" loading="lazy" alt="Page d’accueil du site de Taxilis, taxi conventionné à Pau : un ciel bleu nuit et le titre « On est déjà devant chez vous »."></div><figcaption><b>Taxilis</b><span class="mono">Taxi conventionné · Pau</span></figcaption></figure>
+      <figure class="work"><div class="browser"><div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Casa Pizza</span></div><img src="assets/site-casa-pizza.jpg" width="1200" height="750" loading="lazy" alt="Page d’accueil du site de Casa Pizza, pizzeria à Villeneuve-Tolosane : l’intérieur d’un four et le titre « Rien n’attend »."></div><figcaption><b>Casa Pizza</b><span class="mono">Pizzeria · Villeneuve-Tolosane</span></figcaption></figure>
+    </div>
+    <div class="combo">
+      <p><b>Pau’zcut a les deux.</b> Son site, et ses vidéos chaque semaine. Le même interlocuteur pour tout.</p>
+      <a class="btn btn-main" href="tel:+33662731266"><svg aria-hidden="true"><use href="#tel"/></svg>Parler de votre site</a>
+    </div>
+  </div>
+</section>
+
+<section class="clients" aria-labelledby="clients-t">
+  <div class="wrap">
+    <span class="kick mono">Ils ont leur rendez-vous</span>
+    <h2 id="clients-t">Quatre commerces, quatre rendez-vous.</h2>
+    <!-- À REMPLIR : les vrais montages, avec l’accord de chaque client -->
+    <div class="reels">
+      <div class="reel"><figure><div class="slot"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="mono">Montage à venir</span></div><figcaption><b>House of Coffee</b><span class="mono">Mardi et vendredi</span></figcaption></figure></div>
+      <div class="reel"><figure><div class="slot"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="mono">Montage à venir</span></div><figcaption><b>Pau’zcut</b><span class="mono">Rythme à confirmer</span></figcaption></figure></div>
+      <div class="reel"><figure><div class="slot"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="mono">Montage à venir</span></div><figcaption><b>Ayaa</b><span class="mono">Un jour sur deux</span></figcaption></figure></div>
+      <div class="reel"><figure><div class="slot"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="mono">Montage à venir</span></div><figcaption><b>Turquoise</b><span class="mono">Mardi et jeudi</span></figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="questions" aria-labelledby="faq-t">
+  <div class="wrap">
+    <div>
+      <span class="kick mono">Questions</span>
+      <h2 id="faq-t">Ce qu’on nous demande avant de dire oui.</h2>
+    </div>
+    <div class="qs">
+      <details><summary>Je ne suis pas à l’aise devant la caméra.<span class="pm" aria-hidden="true">+</span></summary><p>Vous n’êtes pas obligé d’y être. Vos mains, vos produits, votre comptoir et vos clients qui sourient font souvent les meilleures vidéos. Et si un jour vous voulez parler, on vous guide phrase par phrase.</p></details>
+      <details><summary>Je ne sais pas quoi poster.<span class="pm" aria-hidden="true">+</span></summary><p>Les idées, c’est notre travail. On tient une liste d’idées pour chaque commerce et on la remplit avant même le premier tournage.</p></details>
+      <details><summary>Je n’ai pas le temps.<span class="pm" aria-hidden="true">+</span></summary><p>C’est pour ça qu’on existe. On tourne pendant vos heures calmes, on monte de notre côté, et vous ne faites qu’une chose : regarder la vidéo et dire oui.</p></details>
+      <details><summary>Combien ça coûte&#8239;?<span class="pm" aria-hidden="true">+</span></summary><p>Pour les vidéos, ça dépend du nombre par semaine. Pour un site, de ce qu’il doit faire. On en parle au téléphone et on vous fait un devis.</p></details>
+      <details><summary>Je peux prendre juste le site, sans les vidéos&#8239;?<span class="pm" aria-hidden="true">+</span></summary><p>Oui. Le site seul, les vidéos seules, ou les deux ensemble. Vous choisissez.</p></details>
+      <details><summary>Le site m’appartient&#8239;?<span class="pm" aria-hidden="true">+</span></summary><p>Oui. Le nom de domaine, l’hébergement et le code sont à votre nom dès le premier jour. Si un jour vous partez, vous partez avec.</p></details>
+      <details><summary>Et si une vidéo ne me plaît pas&#8239;?<span class="pm" aria-hidden="true">+</span></summary><p>Elle ne sort pas. Chaque vidéo est prête deux jours avant sa date. Vous dites ce qui ne va pas, on la reprend.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="call" id="appel" aria-labelledby="call-t">
+  <div class="vf">
+    <svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
+    <span class="kick mono">Premier rendez-vous</span>
+    <h2 id="call-t">Votre premier rendez-vous, c’est un appel.</h2>
+    <p class="lede">On parle de votre commerce, de vos vidéos ou de votre site, et on vous dit ce qu’on ferait chez vous.</p>
+    <a class="btn btn-main" href="tel:+33662731266"><svg aria-hidden="true"><use href="#tel"/></svg>Appeler Montacom</a>
+    <span class="num mono">06&nbsp;62&nbsp;73&nbsp;12&nbsp;66 · Pau et autour</span>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true" style="color:var(--accent)"><use href="#logo"/></svg>Montacom</a>
+    <p>Vidéos et sites internet pour les commerces · Pau et autour · <a href="tel:+33662731266">06&nbsp;62&nbsp;73&nbsp;12&nbsp;66</a></p>
+    <p>© 2026 Montacom</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const ss = (p, a, b) => { const t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const pad = n => String(n).padStart(2, '0');
+  const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+
+  /* ---- split headlines into word spans (screen readers keep the sentence) ---- */
+  $$('[data-split]').forEach(el => {
+    const text = el.textContent.trim();
+    const words = text.split(' ');
+    const vis = document.createElement('span');
+    vis.setAttribute('aria-hidden', 'true');
+    words.forEach((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'w';
+      s.textContent = w + (i < words.length - 1 ? ' ' : '');
+      vis.appendChild(s);
+    });
+    el.textContent = '';
+    const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
+    el.append(sr, vis);
+  });
+  // ordered thresholds per band, across all its split lines
+  $$('.band').forEach(b => {
+    const ws = $$('.w', b);
+    const spread = b.classList.contains('b2') ? 0.5 : 0.4;
+    ws.forEach((w, i) => w.style.setProperty('--th', (i / Math.max(1, ws.length - 1) * spread).toFixed(3)));
+  });
+
+  /* ---- build the calendar wall: ten weeks from this Monday ---- */
+  const wall = $('.wall');
+  const PAST = 4, LIVE = 10, TAIL = 6, ROWS = PAST + LIVE + TAIL;
+  const today = new Date();
+  const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7));
+  const pubs = [];  // ordered: [tue, fri] per row
+  let lastMonth = -1;
+  for (let r = 0; r < ROWS; r++) {
+    const row = document.createElement('div'); row.className = 'wk';
+    const lab = document.createElement('span'); lab.className = 'mono';
+    const first = new Date(monday); first.setDate(monday.getDate() + (r - PAST) * 7);
+    const lastDay = new Date(first); lastDay.setDate(first.getDate() + 6);
+    if (first.getMonth() !== lastMonth || lastDay.getMonth() !== first.getMonth()) {
+      const m = lastDay.getMonth() !== first.getMonth() && first.getMonth() === lastMonth ? lastDay.getMonth() : first.getMonth();
+      if (m !== lastMonth) { lab.textContent = MOIS[m]; lastMonth = m; }
+    }
+    row.appendChild(lab);
+    for (let d = 0; d < 7; d++) {
+      const day = new Date(first); day.setDate(first.getDate() + d);
+      const c = document.createElement('span'); c.className = 'd'; c.textContent = day.getDate();
+      if (d === 1 || d === 4) { c.classList.add('pub'); pubs.push(c); }
+      row.appendChild(c);
+    }
+    wall.appendChild(row);
+  }
+  const rows = $$('.wk', wall);
+  const readout = $('.readout'), readoutB = $('.readout b');
+  const phone = $('.phone');
+  const hero = $('.hero');
+  const nowline = $('.nowline');
+
+  /* ---- hero drive ---- */
+  const bands = $$('.band').map((el, i, all) => ({
+    el, a: +el.dataset.a, b: +el.dataset.b, ramp: +el.dataset.ramp || 0,
+    first: i === 0, last: i === all.length - 1, op: -1, k: -1, off: null
+  }));
+  let M = null;
+  function measure() {
+    const pitch = rows[1].offsetTop - rows[0].offsetTop;
+    const cell = rows[0].offsetHeight;
+    const nowY = nowline.offsetTop;
+    const baseY = nowY - (PAST + 0.2) * pitch - cell / 2;
+    M = { pitch, cell, nowY, baseY, travel: (LIVE - 1 + 0.4) * pitch };
+  }
+  const heroProgress = () => clamp((scrollY - hero.offsetTop) / Math.max(1, hero.offsetHeight - innerHeight), 0, 1);
+
+  let lit = 0, lastWall = '', lastPhone = '', lastRead = '';
+  let loadK = 0;
+  function render(p) {
+    if (!M) measure();
+    const q = clamp(p / 0.66, 0, 1);
+    const y = M.baseY - q * M.travel;
+    const s = ss(p, 0.64, 0.9);
+    const wallCss = `translate3d(0,${y.toFixed(1)}px,0) scale(${(1 - 0.06 * s).toFixed(3)})|${(1 - 0.82 * s).toFixed(3)}`;
+    if (wallCss !== lastWall) {
+      lastWall = wallCss;
+      const [t, o] = wallCss.split('|');
+      wall.style.transform = t; wall.style.opacity = o;
+      nowline.style.opacity = readout.style.opacity = (1 - s).toFixed(3);
+    }
+    const ph = `${((1 - s) * 38).toFixed(2)}|${ss(p, 0.64, 0.74).toFixed(3)}`;
+    if (ph !== lastPhone) {
+      lastPhone = ph;
+      const [ty, o] = ph.split('|');
+      phone.style.transform = `translate3d(0,${ty}vh,0)`; phone.style.opacity = o;
+    }
+    // which publication days have crossed "today"
+    let n = 0;
+    for (let r = 0; r < ROWS; r++) {
+      const cy = M.baseY + r * M.pitch + M.cell / 2 - q * M.travel;
+      if (cy < M.nowY) n++; else break;
+      if (cy < M.nowY - 0.45 * M.pitch) n++; else break;
+    }
+    if (n !== lit) {
+      const lo = Math.min(n, lit), hi = Math.max(n, lit);
+      for (let i = lo; i < hi; i++) pubs[i].classList.toggle('lit', i < n);
+      lit = n;
+    }
+    const rd = pad(lit);
+    if (rd !== lastRead) { lastRead = rd; readoutB.textContent = rd; }
+    // caption bands
+    bands.forEach(b => {
+      const f = Math.min(0.02, (b.b - b.a) / 3);
+      const op = (b.first ? 1 : ss(p, b.a, b.a + f)) * (b.last ? 1 : 1 - ss(p, b.b - f, b.b));
+      let k = clamp((p - b.a) / (b.ramp || Math.min(0.025, (b.b - b.a) * 0.35)), 0, 1);
+      if (b.first) k = Math.max(k, loadK);
+      const opR = Math.round(op * 1000) / 1000;
+      if (opR !== b.op) {
+        b.op = opR; b.el.style.opacity = opR;
+        const off = opR < 0.02;
+        if (off !== b.off) { b.off = off; b.el.classList.toggle('off', off); }
+      }
+      if (Math.abs(k - b.k) > 0.008 || (k !== b.k && (k === 0 || k === 1))) { b.k = k; b.el.style.setProperty('--k', k.toFixed(3)); }
+    });
+  }
+
+  let target = 0, shown = 0, rafId = null, lastTick = 0, heroOn = true;
+  function tick(now) {
+    if (!scrubOn) { rafId = null; return; }
+    const dt = Math.min(100, now - (lastTick || now)); lastTick = now;
+    shown += (target - shown) * (1 - Math.pow(1 - 0.14, dt / 16.667));
+    if (Math.abs(target - shown) < 0.0004) { shown = target; rafId = null; lastTick = 0; }
+    else rafId = requestAnimationFrame(tick);
+    render(shown);
+  }
+  function onScroll() {
+    if (!scrubOn) return;
+    target = heroProgress();
+    if (rafId === null && heroOn) rafId = requestAnimationFrame(tick);
+  }
+  new IntersectionObserver(es => { heroOn = es[0].isIntersecting; if (heroOn) onScroll(); }).observe(hero);
+
+  // band one opens settled: a short time-based assembly that hands over to scroll
+  function loadRamp() {
+    const t0 = performance.now();
+    const step = now => {
+      const t = clamp((now - t0) / 900, 0, 1);
+      loadK = 1 - Math.pow(1 - t, 3);
+      if (scrubOn) render(shown);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ---- the five static-hero gates, identical to the CSS ---- */
+  const GATES = [
+    '(max-width: 720px)',
+    '(orientation: portrait) and (max-width: 1024px)',
+    '(orientation: portrait) and (pointer: coarse)',
+    '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
+    '(prefers-reduced-motion: reduce)'
+  ];
+  const MQLS = GATES.map(q => matchMedia(q));
+  let scrubOn = false, rampDone = false;
+  function clearInline() {
+    wall.style.transform = wall.style.opacity = nowline.style.opacity = readout.style.opacity = '';
+    phone.style.transform = phone.style.opacity = '';
+    bands.forEach(b => { b.el.style.opacity = ''; b.el.style.removeProperty('--k'); b.el.classList.remove('off'); });
+    pubs.forEach(c => c.classList.remove('lit'));
+  }
+  function enableScrub() {
+    if (scrubOn) return; scrubOn = true;
+    M = null; lit = 0; lastWall = lastPhone = lastRead = '';
+    bands.forEach(b => { b.op = -1; b.k = -1; b.off = null; });
+    addEventListener('scroll', onScroll, { passive: true });
+    target = shown = heroProgress();
+    render(shown);
+    if (!rampDone) { rampDone = true; loadK = 0; render(shown); loadRamp(); } else loadK = 1;
+  }
+  function disableScrub() {
+    if (!scrubOn) return; scrubOn = false;
+    removeEventListener('scroll', onScroll);
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    clearInline();
+  }
+  function applyHeroMode() { MQLS.some(m => m.matches) ? disableScrub() : enableScrub(); }
+  MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
+  addEventListener('resize', () => { if (scrubOn) { M = null; lastWall = ''; render(shown); } });
+  applyHeroMode();
+  if (document.fonts) document.fonts.ready.then(() => { if (scrubOn) { M = null; lastWall = ''; render(shown); } });
+
+  /* ---- yoyo strips ---- */
+  $$('.weeks').forEach(w => {
+    w.dataset.pattern.split('|').forEach(wk => {
+      const el = document.createElement('div'); el.className = 'week';
+      [...wk].forEach(b => { const i = document.createElement('i'); if (b === '1') i.className = 'on'; el.appendChild(i); });
+      w.appendChild(el);
+    });
+  });
+
+  /* ---- the rhythm picker ---- */
+  const JOURS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+  const daysBox = $('.days');
+  const sel = new Set([1, 4]);
+  let mode = 'days';
+  JOURS.forEach((j, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'day'; b.textContent = j[0];
+    b.setAttribute('aria-label', j); b.dataset.i = i;
+    daysBox.appendChild(b);
+  });
+  const next = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  const nDays = new Date(next.getFullYear(), next.getMonth() + 1, 0).getDate();
+  const monthName = next.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  $('#month-name').textContent = monthName;
+  const grid = $('.mgrid');
+  ['L','M','M','J','V','S','D'].forEach(l => { const s = document.createElement('span'); s.className = 'mono'; s.textContent = l; grid.appendChild(s); });
+  const lead = (next.getDay() + 6) % 7;
+  for (let i = 0; i < lead; i++) { const e = document.createElement('i'); e.className = 'pad'; grid.appendChild(e); }
+  const cells = [];
+  for (let d = 1; d <= nDays; d++) { const c = document.createElement('i'); c.textContent = d; grid.appendChild(c); cells.push(c); }
+  const countEl = $('#count'), countT = $('#count-t');
+  const moisSeul = next.toLocaleDateString('fr-FR', { month: 'long' });
+  function paint() {
+    let n = 0;
+    cells.forEach((c, i) => {
+      const wd = (lead + i) % 7;
+      const on = mode === 'alt' ? i % 2 === 0 : sel.has(wd);
+      c.classList.toggle('on', on); if (on) n++;
+    });
+    countEl.textContent = n;
+    countT.textContent = (n > 1 ? 'vidéos' : 'vidéo') + ' en ' + moisSeul + '.';
+    $$('.day').forEach(b => b.setAttribute('aria-pressed', mode === 'days' && sel.has(+b.dataset.i)));
+    $$('.chip').forEach(c => {
+      const p = c.dataset.preset;
+      const on = (p === 'alt' && mode === 'alt') || (p === 'tf' && mode === 'days' && sel.size === 2 && sel.has(1) && sel.has(4));
+      c.setAttribute('aria-pressed', on);
+    });
+  }
+  daysBox.addEventListener('click', e => {
+    const b = e.target.closest('.day'); if (!b) return;
+    const i = +b.dataset.i;
+    if (mode === 'alt') { mode = 'days'; sel.clear(); }
+    sel.has(i) ? sel.delete(i) : sel.add(i);
+    paint();
+  });
+  $('.presets').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    if (c.dataset.preset === 'alt') mode = 'alt';
+    else { mode = 'days'; sel.clear(); sel.add(1); sel.add(4); }
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
